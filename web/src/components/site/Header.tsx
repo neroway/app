@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { NAV_LEFT, NAV_RIGHT } from "@/lib/site";
 import { WalletButton } from "@/components/wallet/WalletButton";
 import { Mark } from "./Mark";
+import { GitHubButton } from "./GitHubButton";
 import { XButton } from "./XButton";
 
 /** Split header: links left, wordmark centred, links right, then X and the one loud control. Same on every page. */
@@ -66,6 +67,7 @@ export function Header() {
           <nav aria-label="More" className="hidden items-center gap-8 lg:flex">
             {NAV_RIGHT.map((l) => link(l.href, l.label))}
           </nav>
+          <GitHubButton />
           <XButton />
           <div className="hidden sm:block">
             {onLanding ? (

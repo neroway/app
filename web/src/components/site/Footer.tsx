@@ -54,11 +54,16 @@ export function Footer() {
             Neroway
           </Link>
           <p className="mt-4 max-w-[30ch] text-[15px] text-muted">{SITE.description}</p>
-          {xUrl && (
-            <a href={xUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-[15px] text-ink underline-offset-4 hover:underline">
-              Neroway on X
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            <a href={SITE.GITHUB_URL} target="_blank" rel="noreferrer" className="text-ink underline-offset-4 hover:underline">
+              Neroway on GitHub
             </a>
-          )}
+            {xUrl && (
+              <a href={xUrl} target="_blank" rel="noreferrer" className="text-ink underline-offset-4 hover:underline">
+                Neroway on X
+              </a>
+            )}
+          </div>
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
