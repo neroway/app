@@ -11,7 +11,14 @@ export const metadata: Metadata = {
   title: { default: "Neroway · Private routes through Monero", template: "%s · Neroway" },
   description: SITE.description,
   openGraph: { title: "Neroway", description: SITE.description, type: "website" },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: { url: "/apple-icon-180.png", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#08080a", colorScheme: "dark" };
