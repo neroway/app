@@ -1,0 +1,108 @@
+{
+  "routeApp": true,
+  "profile": "mainnet",
+  "exchange": {
+    "a": "https://neroway-pa.177-202-250-164.sslip.io",
+    "b": "https://neroway-proxy-b.neroway-b.workers.dev",
+    "providers": [
+      "changenow",
+      "exolix"
+    ],
+    "hop": {
+      "provider": "oneclick",
+      "chains": [
+        4663
+      ],
+      "via": 42161,
+      "maxPieceUsd": 10000
+    }
+  },
+  "chains": [
+    {
+      "id": 4663,
+      "name": "Robinhood Chain",
+      "rpc": "https://rpc.mainnet.chain.robinhood.com",
+      "explorer": "https://robinhoodchain.blockscout.com",
+      "escrow": "0x5f400b0e0A3D8Aa6d5f4C89A917b7701729d33ab",
+      "stockVenue": "0x8A35c7E66d4bD011D71CCF4Da2C6e055b27dEF0a",
+      "feedRegistry": "0x362D8985B08E59B28Ac93b66BBa6F4A3F1424373",
+      "buybackVault": "0x5E9eC87b5Ce47B8D07ea95Fcc45c4A878367E9D7",
+      "fromBlock": 138343778,
+      "relayerFeeWei": "4900000000000",
+      "tokens": [
+        {
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "address": null,
+          "decimals": 18,
+          "kind": "native"
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA",
+          "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+          "decimals": 18,
+          "kind": "stock"
+        },
+        {
+          "symbol": "AAPL",
+          "name": "Apple",
+          "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+          "decimals": 18,
+          "kind": "stock"
+        },
+        {
+          "symbol": "SPY",
+          "name": "SPDR S&P 500 ETF",
+          "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+          "decimals": 18,
+          "kind": "stock"
+        }
+      ],
+      "stockFeeWei": "18000000000000"
+    },
+    {
+      "id": 42161,
+      "name": "Arbitrum",
+      "rpc": "https://arb1.arbitrum.io/rpc",
+      "explorer": "https://arbiscan.io",
+      "escrow": "0x5f400b0e0A3D8Aa6d5f4C89A917b7701729d33ab",
+      "stockVenue": null,
+      "feedRegistry": null,
+      "buybackVault": null,
+      "fromBlock": 533412967,
+      "relayerFeeWei": "5400000000000",
+      "tokens": [
+        {
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "address": null,
+          "decimals": 18,
+          "kind": "native"
+        }
+      ]
+    },
+    {
+      "id": 8453,
+      "name": "Base",
+      "rpc": "https://mainnet.base.org",
+      "explorer": "https://basescan.org",
+      "escrow": "0x5f400b0e0A3D8Aa6d5f4C89A917b7701729d33ab",
+      "stockVenue": null,
+      "feedRegistry": null,
+      "buybackVault": null,
+      "fromBlock": 70561931,
+      "relayerFeeWei": "1500000000000",
+      "tokens": [
+        {
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "address": null,
+          "decimals": 18,
+          "kind": "native"
+        }
+      ]
+    }
+  ],
+  "relayer": "/api/relayer"
+}

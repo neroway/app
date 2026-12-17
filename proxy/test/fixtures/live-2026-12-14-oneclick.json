@@ -1,0 +1,92 @@
+{
+ "request": {
+  "provider": "oneclick",
+  "from": "eth@4663",
+  "to": "eth@42161",
+  "amount": "10000000000000000",
+  "payout": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "refund": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "markupBps": 0
+ },
+ "order": {
+  "orderId": "oc-0x7496085a10De8A950FC5EC5134855ce3092b989c",
+  "provider": "oneclick",
+  "from": "eth@4663",
+  "to": "eth@42161",
+  "depositAddress": "0x7496085a10De8A950FC5EC5134855ce3092b989c",
+  "depositAmount": "10000000000000000",
+  "payout": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "refund": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "status": "waiting",
+  "payinHash": null,
+  "payoutHash": null,
+  "amountOut": null
+ },
+ "raw": {
+  "status": "PENDING_DEPOSIT",
+  "updatedAt": "2026-12-14T16:41:22.846Z",
+  "correlationId": "5a127226-7f5b-441b-9851-e82934557c83",
+  "swapDetails": {
+   "depositedAmount": null,
+   "depositedAmountUsd": null,
+   "depositedAmountFormatted": null,
+   "intentHashes": [],
+   "nearTxHashes": [],
+   "amountIn": null,
+   "amountInFormatted": null,
+   "amountInUsd": null,
+   "amountOut": null,
+   "amountOutFormatted": null,
+   "amountOutUsd": null,
+   "slippage": null,
+   "refundedAmount": "0",
+   "refundedAmountFormatted": "0",
+   "refundedAmountUsd": "0",
+   "refundReason": null,
+   "refundFee": "10000000000000",
+   "withdrawFee": "1200000000000",
+   "originChainTxHashes": [],
+   "destinationChainTxHashes": []
+  },
+  "quoteResponse": {
+   "timestamp": "2026-12-14T16:41:22.442Z",
+   "signature": "ed25519:47wGDGPqf7bKmPew6pA6UbGhJ8XdNP2obLfpcaWV1mwRnnv66uU1XsXNBhX4Q9w3H9YywFLc7z2JjC74HoXfBkfn",
+   "quoteRequest": {
+    "dry": false,
+    "swapType": "EXACT_INPUT",
+    "depositMode": "SIMPLE",
+    "slippageTolerance": 100,
+    "originAsset": "nep141:hood.omft.near",
+    "depositType": "ORIGIN_CHAIN",
+    "destinationAsset": "nep141:arb.omft.near",
+    "amount": "10000000000000000",
+    "refundTo": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+    "refundType": "ORIGIN_CHAIN",
+    "recipient": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+    "recipientType": "DESTINATION_CHAIN",
+    "deadline": "2026-12-14T17:41:22.268Z",
+    "appFees": [],
+    "virtualChainRecipient": null,
+    "virtualChainRefundRecipient": null,
+    "referral": null,
+    "confidentiality": "public"
+   },
+   "quote": {
+    "amountIn": "10000000000000000",
+    "amountInFormatted": "0.01",
+    "amountInUsd": "14.497400000000",
+    "minAmountIn": "10000000000000000",
+    "amountOut": "9966797391651816",
+    "amountOutFormatted": "0.009966797391651816",
+    "amountOutUsd": "14.449264850573",
+    "minAmountOut": "9867129417735297",
+    "timeWhenInactive": "2026-12-17T17:41:22.268Z",
+    "depositAddress": "0x7496085a10De8A950FC5EC5134855ce3092b989c",
+    "deadline": "2026-12-17T17:41:22.268Z",
+    "timeEstimate": 26,
+    "refundFee": "10000000000000",
+    "withdrawFee": "1200000000000"
+   }
+  }
+ }
+}

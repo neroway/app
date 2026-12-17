@@ -1,0 +1,26 @@
+{
+  "name": "@neroway/proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Provider proxy: ChangeNOW, Exolix and the 1Click hop behind one stateless API, on two hosts for the APP-5 check.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/node.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build:worker": "node scripts/build-worker.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "0.25.12",
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

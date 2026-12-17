@@ -1,0 +1,76 @@
+{
+ "request": {
+  "provider": "exolix",
+  "from": "xmr",
+  "to": "eth@42161",
+  "amount": "500000000000",
+  "payout": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "refund": "46x78Fprcv5YYEi658HLNbjizfg5PoCM5QWSwsd6YjZViQ2BVApDZTcgJzedK1azpvTBYNx6FTcLhiBQJbJTnQ6a7e5zRFa",
+  "markupBps": 0
+ },
+ "order": {
+  "orderId": "ex-a0615f915d015a",
+  "provider": "exolix",
+  "from": "xmr",
+  "to": "eth@42161",
+  "depositAddress": "89To2kZXtXiPRrTrU3xVbwenqmyX9WAUrPHg6rUM7ogoKG2MCFU3x6ydDk6ccSiEfZjZXxMfDT4KdZvLLX2ayYzAA3iPq4f",
+  "depositAmount": "500000000000",
+  "payout": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "refund": "46x78Fprcv5YYEi658HLNbjizfg5PoCM5QWSwsd6YjZViQ2BVApDZTcgJzedK1azpvTBYNx6FTcLhiBQJbJTnQ6a7e5zRFa",
+  "status": "waiting",
+  "payinHash": null,
+  "payoutHash": null,
+  "amountOut": null
+ },
+ "raw": {
+  "id": "a0615f915d015a",
+  "amount": 0.5,
+  "amountTo": 0.11622383,
+  "coinFrom": {
+   "coinCode": "XMR",
+   "coinName": "Monero",
+   "network": "XMR",
+   "networkName": "Monero",
+   "networkShortName": "XMR",
+   "icon": "https://exolix.com/icons/coins/XMR.png",
+   "memoName": "",
+   "networkIcon": "https://exolix.com/icons/networks/XMR.png",
+   "networkNotes": "",
+   "contract": null
+  },
+  "coinTo": {
+   "coinCode": "ETH",
+   "coinName": "Ethereum",
+   "network": "ARBITRUM",
+   "networkName": "Arbitrum One",
+   "networkShortName": "ARB",
+   "icon": "https://exolix.com/icons/coins/ETH.png",
+   "memoName": "",
+   "networkIcon": null,
+   "networkNotes": "",
+   "contract": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "comment": null,
+  "createdAt": "2026-12-14T16:41:19.760Z",
+  "depositAddress": "89To2kZXtXiPRrTrU3xVbwenqmyX9WAUrPHg6rUM7ogoKG2MCFU3x6ydDk6ccSiEfZjZXxMfDT4KdZvLLX2ayYzAA3iPq4f",
+  "depositExtraId": null,
+  "withdrawalAddress": "0x70B1B9533D63be699b0A4bE9EB80315F856686f6",
+  "withdrawalExtraId": null,
+  "refundAddress": "46x78Fprcv5YYEi658HLNbjizfg5PoCM5QWSwsd6YjZViQ2BVApDZTcgJzedK1azpvTBYNx6FTcLhiBQJbJTnQ6a7e5zRFa",
+  "refundExtraId": "",
+  "hashIn": {
+   "hash": null,
+   "link": null
+  },
+  "hashOut": {
+   "hash": null,
+   "link": null
+  },
+  "rate": 0.23244766,
+  "rateType": "float",
+  "affiliateToken": null,
+  "status": "wait",
+  "email": null,
+  "clickId": null
+ }
+}

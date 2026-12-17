@@ -1,0 +1,520 @@
+@import "tailwindcss";
+
+/* Obsidian (picked 2026-12-12, design/directions/03-obsidian/landing.png). Black and clear glass, ember light. */
+@theme {
+  --color-obsidian: #08080a;
+  --color-ink: #edebe6;
+  --color-muted: #9a968f;
+  --color-faint: #6b6863;
+  --color-glass: #16171b;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-ember: #ff5f1f;
+  --color-ember-soft: #ff8a4c;
+  --color-mint: #56e0b0;
+  --color-amber: #f2b33d;
+  --color-rose: #ff6b6b;
+  --color-cream: #f1e9e4;
+  --color-cream-2: #e8dcd5;
+  --color-cream-ink: #141214;
+  --color-cream-muted: #5d5650;
+  --color-cream-line: rgb(20 18 20 / 0.12);
+
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --dur-hover: 180ms;
+  --dur-panel: 400ms;
+  --dur-reveal: 760ms;
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-obsidian);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--color-ember);
+  color: #0b0b0c;
+}
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Component classes sit in a layer so Tailwind utilities on the same element win. */
+@layer components {
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "zero" 1;
+}
+
+/* Section index: one system, "FIG 02 · THE SCORE" */
+.fig {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.light .fig {
+  color: var(--color-cream-muted);
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.light .kicker {
+  color: var(--color-cream-muted);
+}
+
+.display {
+  text-wrap: balance;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+.h2 {
+  text-wrap: balance;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  font-size: clamp(40px, 5.2vw, 72px);
+}
+
+/* Light bands */
+.light {
+  background:
+    radial-gradient(120% 140% at 85% 30%, #f7ece6 0%, transparent 55%),
+    linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-2) 100%);
+  color: var(--color-cream-ink);
+  color-scheme: light;
+}
+
+/* Buttons: white primary on dark (as in the picked image), ember for the signing action, quiet line secondary */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-hover) var(--ease-out-expo),
+    background-color var(--dur-hover),
+    box-shadow var(--dur-hover),
+    color var(--dur-hover);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-sm {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.btn-light {
+  background: #f4f2ee;
+  color: #0b0b0c;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 6px 24px -10px rgb(255 255 255 / 0.35);
+}
+.btn-light:hover {
+  background: #ffffff;
+}
+.btn-ember {
+  background: linear-gradient(180deg, #ff7a3d 0%, #ff5f1f 55%, #e44f12 100%);
+  color: #120804;
+  box-shadow:
+    inset 0 1px 0 rgb(255 220 200 / 0.7),
+    0 10px 36px -12px rgb(255 95 31 / 0.75);
+}
+.btn-ember:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 220 200 / 0.8),
+    0 12px 44px -10px rgb(255 95 31 / 0.9);
+}
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  background: rgb(255 255 255 / 0.02);
+}
+.btn-ghost:hover {
+  border-color: rgb(255 255 255 / 0.28);
+}
+.light .btn-ghost {
+  border-color: var(--color-cream-line);
+  color: var(--color-cream-ink);
+}
+.light .btn-dark {
+  background: #121214;
+  color: #f4f2ee;
+}
+
+/* Smoked glass panel: one material for every surface */
+.glass {
+  position: relative;
+  border-radius: var(--radius-panel);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.015) 38%, rgb(255 255 255 / 0.01) 100%),
+    rgb(18 19 22 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -1px 0 rgb(0 0 0 / 0.5),
+    0 30px 80px -40px rgb(0 0 0 / 0.9);
+}
+/* Backdrop blur only where the glass sits over a picture (the hero plate); over flat ground it costs frames and shows nothing. */
+.glass-blur {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.015) 38%, rgb(255 255 255 / 0.01) 100%),
+    rgb(18 19 22 / 0.72);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.glass-ember::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgb(255 95 31 / 0.55), transparent 30%, transparent 70%, rgb(255 95 31 / 0.3));
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+}
+.light .glass-clear {
+  border-radius: var(--radius-panel);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.38));
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 30px 60px -36px rgb(90 50 30 / 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Inputs */
+.field {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.35);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  color: var(--color-ink);
+  font-size: 15px;
+  transition: border-color var(--dur-hover);
+}
+.field:hover {
+  border-color: rgb(255 255 255 / 0.2);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-ember);
+  box-shadow: 0 0 0 3px rgb(255 95 31 / 0.18);
+}
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+    linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 20px,
+    calc(100% - 13px) 20px;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 8px;
+}
+
+/* Segmented control */
+.seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: rgb(0 0 0 / 0.4);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+.seg button {
+  height: 36px;
+  min-width: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-muted);
+  transition:
+    background-color var(--dur-hover),
+    color var(--dur-hover);
+}
+@media (max-width: 520px) {
+  .seg-many {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.seg button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--color-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+/* Switch */
+.switch::before {
+  content: "";
+  position: absolute;
+  inset: -11px -4px;
+}
+.switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.12);
+  transition: background-color var(--dur-hover);
+  flex: none;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e9e6e0;
+  transition: transform var(--dur-panel) var(--ease-out-expo);
+}
+.switch[aria-checked="true"] {
+  background: var(--color-ember);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+/* Status chips: tinted, square-ish, never pills */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* Menu */
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 200px;
+  padding: 6px;
+  z-index: 60;
+  border-radius: 10px;
+  background: #121316;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.9);
+}
+.menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: left;
+}
+.menu-item:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* Hairline table rows */
+.rows > * {
+  border-top: 1px solid var(--color-line);
+}
+.light .rows > * {
+  border-top-color: var(--color-cream-line);
+}
+
+/* Ambient: film grain and one slow light drift, off under reduced motion */
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.6s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, 3%); }
+  100% { transform: translate(3%, -1%); }
+}
+/* Hero embers: small warm motes that float in place; each depth layer moves at its own scroll speed */
+.mote {
+  background: radial-gradient(circle, rgb(255 214 160 / 0.95) 0%, rgb(255 122 53 / 0.75) 38%, rgb(255 95 31 / 0) 72%);
+  animation: mote 11s ease-in-out infinite alternate;
+}
+.mote-soft {
+  background: radial-gradient(circle, rgb(255 190 130 / 0.55) 0%, rgb(255 110 45 / 0.28) 34%, rgb(255 95 31 / 0) 70%);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 4px;
+}
+.hero-stage[data-off="1"] .mote {
+  animation-play-state: paused;
+}
+/* Phones and tablets: the hero glass sits over the moving plate, where a backdrop blur is re-filtered every frame. */
+@media (max-width: 1023px) {
+  .glass-blur {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.015) 38%, rgb(255 255 255 / 0.01) 100%),
+      rgb(18 19 22 / 0.88);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@keyframes mote {
+  0% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { opacity: 1; }
+  100% { transform: translate3d(14px, -38px, 0); opacity: 0.5; }
+}
+
+.drift {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 50% at 30% 60%, rgb(255 95 31 / 0.14), transparent 70%);
+  animation: drift 46s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate3d(-4%, 2%, 0); }
+  to { transform: translate3d(6%, -3%, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 52s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* FIG 07 plate (ChannelsLight): the comet band and the floor glow slide one repeat per loop (1011 of the 2953 plate
+   pixels of their layer), while the light they reveal slides back by the same amount (1011 of 1942) and so stays put. */
+.flow-run,
+.flow-hold {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.flow-run { animation-name: flow-run; }
+.flow-hold { animation-name: flow-hold; }
+@keyframes flow-run {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(34.236%, 0, 0); }
+}
+@keyframes flow-hold {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-52.060%, 0, 0); }
+}
+.flow-breathe {
+  opacity: 0;
+  animation: flow-breathe 4.6s ease-in-out infinite alternate paused;
+}
+@keyframes flow-breathe {
+  from { opacity: 0; }
+  to { opacity: 0.2; }
+}
+.flows[data-on="1"] .flow-run,
+.flows[data-on="1"] .flow-hold,
+.flows[data-on="1"] .flow-breathe {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .drift,
+  .mote,
+  .marquee-track {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+}
+.skip:focus {
+  top: 12px;
+}
